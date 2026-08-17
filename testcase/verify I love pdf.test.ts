@@ -11,7 +11,7 @@ test.describe('Smoke Testcases - Hoops', () => {
   let filehandle: Ilovepdf; //Declaring the calss object, filehandle is the object of the Ilovepdf class.
 
   test.beforeAll(async () => {
-    browser = await chromium.launch({ headless: false, slowMo: 100 }); // add slowMo for stability
+    browser = await chromium.launch({ headless: !!process.env.CI, slowMo: 100 });// add slowMo for stability
     context = await browser.newContext();
     page = await context.newPage();
     filehandle = new Ilovepdf(page); //Object Creation
